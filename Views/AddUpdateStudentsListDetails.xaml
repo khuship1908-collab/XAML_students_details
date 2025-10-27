@@ -22,7 +22,6 @@
                    TextColor="#2E3A59"
                    HorizontalOptions="Center" />
 
-            <!-- 🧩 First Name -->
             <VerticalStackLayout>
                 <Label Text="First Name" />
                 <Entry Text="{Binding StudentDetail.FirstName}" 
@@ -30,7 +29,6 @@
                 <Label Text="{Binding FirstNameError}" TextColor="Red" />
             </VerticalStackLayout>
 
-            <!-- 🧩 Last Name -->
             <VerticalStackLayout>
                 <Label Text="Last Name" />
                 <Entry Text="{Binding StudentDetail.LastName}" 
@@ -38,7 +36,6 @@
                 <Label Text="{Binding LastNameError}" TextColor="Red" />
             </VerticalStackLayout>
 
-            <!-- 🧩 Email -->
             <VerticalStackLayout>
                 <Label Text="Email" />
                 <Entry Text="{Binding StudentDetail.Email}" 
@@ -47,7 +44,6 @@
                 <Label Text="{Binding EmailError}" TextColor="Red" />
             </VerticalStackLayout>
 
-            <!-- 🧩 Phone Number -->
             <VerticalStackLayout>
                 <Label Text="Phone Number" />
                 <Entry Text="{Binding StudentDetail.PhoneNumber}" 
@@ -57,7 +53,6 @@
                 <Label Text="{Binding PhoneError}" TextColor="Red" />
             </VerticalStackLayout>
 
-            <!-- 🧩 Save Button -->
             <Button Text="{Binding SaveButtonText}"
                     Command="{Binding AddUpdateStudentCommand}"
                     BackgroundColor="#2E86DE"

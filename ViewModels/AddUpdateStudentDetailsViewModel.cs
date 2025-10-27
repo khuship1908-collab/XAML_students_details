@@ -19,7 +19,7 @@ namespace MauiXAML.ViewModels
         [ObservableProperty]
         private string saveButtonText = "Save";
 
-         [ObservableProperty]
+        [ObservableProperty]
         private string pageTitle;
 
         // Observable properties for field errors
@@ -43,58 +43,58 @@ namespace MauiXAML.ViewModels
         {
             SaveButtonText = value != null && value.StudentId > 0 ? "Update" : "Save";
         }
-         public void Initialize(StudentModel? student = null)
-{
-    if (student != null && student.StudentId > 0)
-    {
-        StudentDetail = student;
-        PageTitle = "✏️ Edit Student";
-        SaveButtonText = "Update";
-    }
-    else
-    {
-        StudentDetail = new StudentModel();
-        PageTitle = "➕ Add New Student";
-        SaveButtonText = "Add";
-    }
-}
-[RelayCommand]
-public async Task AddUpdateStudentAsync()
-{
-    if (!ValidateStudent())
-        return;
-    var existingStudents = await _studentService.GetStudentsAsync();
+        public void Initialize(StudentModel? student = null)
+        {
+            if (student != null && student.StudentId > 0)
+            {
+                StudentDetail = student;
+                PageTitle = "✏️ Edit Student";
+                SaveButtonText = "Update";
+            }
+            else
+            {
+                StudentDetail = new StudentModel();
+                PageTitle = "➕ Add New Student";
+                SaveButtonText = "Add";
+            }
+        }
+        [RelayCommand]
+        public async Task AddUpdateStudentAsync()
+        {
+            if (!ValidateStudent())
+                return;
+            var existingStudents = await _studentService.GetStudentsAsync();
 
-    bool emailExists = existingStudents.Any(s =>
-        s.Email.Equals(StudentDetail.Email, StringComparison.OrdinalIgnoreCase)
-        && s.StudentId != StudentDetail.StudentId);
+            bool emailExists = existingStudents.Any(s =>
+                s.Email.Equals(StudentDetail.Email, StringComparison.OrdinalIgnoreCase)
+                && s.StudentId != StudentDetail.StudentId);
 
-    bool phoneExists = existingStudents.Any(s =>
-        s.PhoneNumber == StudentDetail.PhoneNumber
-        && s.StudentId != StudentDetail.StudentId);
+            bool phoneExists = existingStudents.Any(s =>
+                s.PhoneNumber == StudentDetail.PhoneNumber
+                && s.StudentId != StudentDetail.StudentId);
 
-    if (emailExists || phoneExists)
-    {
-        string duplicateField = emailExists ? "Email" : "Phone number";
-        await Shell.Current.DisplayAlert("Warning", 
-            $"A student with this {duplicateField} already exists.", 
-            "OK");
-        return;
-    }
-    int response = StudentDetail.StudentId > 0
-        ? await _studentService.UpdateStudentAsync(StudentDetail)
-        : await _studentService.AddStudentAsync(StudentDetail);
+            if (emailExists || phoneExists)
+            {
+                string duplicateField = emailExists ? "Email" : "Phone number";
+                await Shell.Current.DisplayAlert("Warning",
+                    $"A student with this {duplicateField} already exists.",
+                    "OK");
+                return;
+            }
+            int response = StudentDetail.StudentId > 0
+                ? await _studentService.UpdateStudentAsync(StudentDetail)
+                : await _studentService.AddStudentAsync(StudentDetail);
 
-    if (response > 0)
-    {
-        await Shell.Current.DisplayAlert("Success", "Student info saved successfully!", "OK");
-        await Shell.Current.GoToAsync("..");
-    }
-    else
-    {
-        await Shell.Current.DisplayAlert("Error", "Something went wrong.", "OK");
-    }
-}
+            if (response > 0)
+            {
+                await Shell.Current.DisplayAlert("Success", "Student info saved successfully!", "OK");
+                await Shell.Current.GoToAsync("..");
+            }
+            else
+            {
+                await Shell.Current.DisplayAlert("Error", "Something went wrong.", "OK");
+            }
+        }
 
 
         private bool ValidateStudent()
