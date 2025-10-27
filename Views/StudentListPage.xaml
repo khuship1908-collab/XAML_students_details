@@ -1,0 +1,82 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiXAML.ViewModels"
+             xmlns:models="clr-namespace:MauiXAML.Models"
+             x:DataType="viewmodels:StudentListPageviewModel"
+             x:Class="MauiXAML.Views.StudentListPage">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label Text="📘 Student Directory"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="#2E3A59" />
+
+        <Button Text="+ Add Student"
+                Command="{Binding AddUpdateStudentCommand}"
+                BackgroundColor="#2E86DE"
+                TextColor="White"
+                CornerRadius="12"
+                FontAttributes="Bold"
+                HeightRequest="45" />
+
+        <CollectionView ItemsSource="{Binding Students}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:StudentModel">
+                    <Border Stroke="#E0E0E0"
+                            StrokeThickness="1"
+                            BackgroundColor="#F8F9FB"
+                            Padding="15"
+                            Margin="0,6"
+                            StrokeShape="RoundRectangle 15">
+
+                        <Grid ColumnDefinitions="*,Auto,Auto"
+                              RowDefinitions="Auto,Auto,Auto">
+
+                            <Label Grid.Column="0"
+                                   Text="{Binding FullName}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#2C3E50" />
+
+                            <Label Grid.Column="0" Grid.Row="1"
+                                   Text="{Binding Email}"
+                                   FontSize="14"
+                                   TextColor="#7F8C8D" />
+
+                            <Label Grid.Column="0" Grid.Row="2"
+                                   Text="{Binding PhoneNumber}"
+                                   FontSize="14"
+                                   TextColor="#34495E"
+                                   FontAttributes="Italic" />
+
+                            <ImageButton Grid.Column="1"
+                                         Source="edit_icon.png"
+                                         WidthRequest="25"
+                                         HeightRequest="25"
+                                         BackgroundColor="Transparent"
+                                         Command="{Binding Source={x:RelativeSource AncestorType={x:Type viewmodels:StudentListPageviewModel}}, Path=EditCommand}"
+                                         CommandParameter="{Binding .}" />
+
+                            <ImageButton Grid.Column="2"
+                                         Source="delete_icon.png"
+                                         WidthRequest="25"
+                                         HeightRequest="25"
+                                         BackgroundColor="Transparent"
+                                         Command="{Binding Source={x:RelativeSource AncestorType={x:Type viewmodels:StudentListPageviewModel}}, Path=DeleteCommand}"
+                                         CommandParameter="{Binding .}" />
+                        </Grid>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Command="{Binding Source={x:RelativeSource AncestorType={x:Type viewmodels:StudentListPageviewModel}}, Path=DisplayActionCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
+

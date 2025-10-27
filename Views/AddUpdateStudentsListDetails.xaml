@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiXAML.Views.AddUpdateStudentsListDetails"
+             Title="{Binding PageTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="SlateGray" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Margin="20" Spacing="15">
+
+            <Label Text="👩‍🎓 Student Information"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#2E3A59"
+                   HorizontalOptions="Center" />
+
+            <!-- 🧩 First Name -->
+            <VerticalStackLayout>
+                <Label Text="First Name" />
+                <Entry Text="{Binding StudentDetail.FirstName}" 
+                       Placeholder="Enter first name" />
+                <Label Text="{Binding FirstNameError}" TextColor="Red" />
+            </VerticalStackLayout>
+
+            <!-- 🧩 Last Name -->
+            <VerticalStackLayout>
+                <Label Text="Last Name" />
+                <Entry Text="{Binding StudentDetail.LastName}" 
+                       Placeholder="Enter last name" />
+                <Label Text="{Binding LastNameError}" TextColor="Red" />
+            </VerticalStackLayout>
+
+            <!-- 🧩 Email -->
+            <VerticalStackLayout>
+                <Label Text="Email" />
+                <Entry Text="{Binding StudentDetail.Email}" 
+                       Placeholder="Enter email" 
+                       Keyboard="Email" />
+                <Label Text="{Binding EmailError}" TextColor="Red" />
+            </VerticalStackLayout>
+
+            <!-- 🧩 Phone Number -->
+            <VerticalStackLayout>
+                <Label Text="Phone Number" />
+                <Entry Text="{Binding StudentDetail.PhoneNumber}" 
+                       Placeholder="Enter 10-digit phone number" 
+                       Keyboard="Telephone" 
+                       MaxLength="10" />
+                <Label Text="{Binding PhoneError}" TextColor="Red" />
+            </VerticalStackLayout>
+
+            <!-- 🧩 Save Button -->
+            <Button Text="{Binding SaveButtonText}"
+                    Command="{Binding AddUpdateStudentCommand}"
+                    BackgroundColor="#2E86DE"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="45"
+                    HorizontalOptions="Center"
+                    WidthRequest="200" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
